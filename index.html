@@ -1419,6 +1419,9 @@ const FAMILIES = [
     {v:"777-300ER", eng:["GE90-115B"]},
     {v:"777F", eng:["GE90-110B1"]}]}
 ,
+  /* ---- A350 — offered in every profile except Wizz ---- */
+  {id:"ab_a350", all:true, name:"Airbus A350", variants:[
+    {v:"A350-900", eng:["RR Trent XWB-84"]},{v:"A350-1000", eng:["RR Trent XWB-97"]}]},
   /* ---- business jets (Business Jet profile) ---- */
   {id:"bd_global", jet:true, name:"Bombardier Global", cl:"bizjet", variants:[
     {v:"Global 5000", eng:["RR BR710A2-20"]},{v:"Global 6000", eng:["RR BR710A2-20"]},
@@ -3145,8 +3148,8 @@ function applyStyle(st){
 /* company fleet (custom styles that work like Global) */
 const fleetOf=()=>{ const c=curCustom(); if(c) return c.base!=="wizz"&&Array.isArray(c.fleet)?c.fleet:[]; if(S.settings.mode==="jet"){ const o=builtinOv().jet; return o&&Array.isArray(o.fleet)?o.fleet:[]; } return []; };
 function fleetFind(reg){ reg=(reg||"").toUpperCase().trim(); return fleetOf().find(a=>a.reg===reg)||null; }
-function famOpts(base){ return `<option value="">Family</option>`+FAMILIES.filter(f=>base==="jet"?f.jet:!f.jet).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join(""); }
-function variantFam(v,base){ for(const f of FAMILIES.filter(x=>base?(base==="jet"?x.jet:!x.jet):famAllowed(x.id))){ const x=f.variants.find(y=>y.v.toLowerCase()===String(v).toLowerCase()); if(x) return {fam:f.id,variant:x.v,eng:x.eng[0]||""}; } return null; }
+function famOpts(base){ return `<option value="">Family</option>`+FAMILIES.filter(f=>f.all||(base==="jet"?f.jet:!f.jet)).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join(""); }
+function variantFam(v,base){ for(const f of FAMILIES.filter(x=>base?(x.all||(base==="jet"?x.jet:!x.jet)):famAllowed(x.id))){ const x=f.variants.find(y=>y.v.toLowerCase()===String(v).toLowerCase()); if(x) return {fam:f.id,variant:x.v,eng:x.eng[0]||""}; } return null; }
 function fleetRowsHTML(fl){ return fl.length?fl.map((a,i)=>`<div class="fl-row"><b class="mono">${esc(a.reg)}</b><span>${esc(a.variant)}</span><span class="muted">${esc(a.eng||"")}</span><span class="mono">${a.year?esc(a.year):"—"}</span><button data-fdel="${i}" aria-label="Remove">×</button></div>`).join(""):`<div class="muted" style="font-size:12.5px;padding:6px 2px">No aircraft yet — add them below or paste a list.</div>`; }
 function styleModeSeg(){
   const L=styList(); if(!L.length) return ""; const cur=curCustom();
@@ -3994,7 +3997,7 @@ window.addEventListener("resize",()=>{ if(document.getElementById("jxArc")) jxLi
 const modeKey=()=>isWizz()?"wizz":isJet()?"jet":"global";
 const gHdr=()=>{ const h=S.briefing.hdr; if(isJet()){ if(!h.j||!h.j.variant) h.j=Object.assign({fam:"bd_global",variant:"Global 6000",eng:"RR BR710A2-20"},h.j||{}); return h.j; } return h.g; };
 const famList=()=>FAMILIES.filter(f=>famAllowed(f.id));
-const curProf=()=>null, famAllowed=id=>{ const f=FAMILIES.find(x=>x.id===id); return !!f&&(isJet()?!!f.jet:!f.jet); }, clAllowed=id=>{ const c=CHECKLISTS[id]; return !!c&&!c.wz&&(isJet()?!!c.jet:!c.jet); };
+const curProf=()=>null, famAllowed=id=>{ const f=FAMILIES.find(x=>x.id===id); return !!f&&(f.all?!isWizz():isJet()?!!f.jet:!f.jet); }, clAllowed=id=>{ const c=CHECKLISTS[id]; return !!c&&!c.wz&&(isJet()?!!c.jet:!c.jet); };
 function variantInfo(v){ for(const f of FAMILIES){const x=f.variants.find(y=>y.v===v); if(x) return {fam:f,var:x};} return null; }
 const enginesFor=v=>(variantInfo(v)||{var:{eng:[]}}).var.eng;
 function currentAc(){
@@ -4132,7 +4135,7 @@ function renderBriefing(el){
       if(k==="fam"){ g.fam=inp.value; g.variant=""; g.eng=""; }
       if(k==="variant"){ g.variant=inp.value; g.eng=(enginesFor(g.variant)[0])||""; }
       if(k==="eng"){ g.eng=inp.value; }
-      const fam=FAMILIES.find(f=>f.id===g.fam); if(fam) S.checklist.sel=fam.cl;
+      const fam=FAMILIES.find(f=>f.id===g.fam); if(fam&&fam.cl) S.checklist.sel=fam.cl;
       save("briefing"); save("checklist"); render();
     });
   });
@@ -4450,7 +4453,7 @@ function flightForm(fl,prefill){
 const ICAO_MAP={A318:"A318",A319:"A319ceo",A19N:"A319neo",A320:"A320ceo",A20N:"A320neo",A321:"A321ceo",A21N:"A321neo",
   BCS1:"A220-100",BCS3:"A220-300",B736:"737-600",B737:"737-700",B738:"737-800",B739:"737-900",
   B752:"757-200",B753:"757-300",B772:"777-200ER",B77L:"777-200LR",B773:"777-300",B77W:"777-300ER",
-  GL5T:"Global 5000",GLEX:"Global 6000",GL6T:"Global 6000",GLXS:"Global 6000",GL7T:"Global 7500",CL35:"Challenger 350",CL60:"Challenger 650",
+  A359:"A350-900",A35K:"A350-1000",GL5T:"Global 5000",GLEX:"Global 6000",GL6T:"Global 6000",GLXS:"Global 6000",GL7T:"Global 7500",CL35:"Challenger 350",CL60:"Challenger 650",
   F900:"Falcon 900LX",F2TH:"Falcon 2000LXS",FA6X:"Falcon 6X",FA7X:"Falcon 7X",FA8X:"Falcon 8X",G280:"G280",GLF5:"G550",GLF6:"G650ER",GA7C:"G700",
   C25C:"Citation CJ4",C68A:"Citation Latitude",C700:"Citation Longitude",C750:"Citation X+",E55P:"Phenom 300E",E550:"Praetor 600",E35L:"Legacy 650"};
 
@@ -4587,7 +4590,7 @@ function applyOfpToBriefing(s){
   if(s.cs) h.cs=s.cs; if(s.from) h.from=s.from; if(s.to) h.to=s.to; if(s.t.date) h.date=s.t.date;
   const vi=variantInfo(s.variant);
   if(vi&&WIZZ_TYPES.includes(s.variant)){ h.w.type=s.variant; h.w.eng=s.eng||enginesFor(s.variant)[0]||""; if(s.reg) h.w.reg=s.reg; delete h.w.legacy; }
-  if(vi){ const G=vi.fam.jet?(h.j||(h.j={})):h.g; G.fam=vi.fam.id; G.variant=s.variant; G.eng=s.eng||enginesFor(s.variant)[0]||""; if(s.reg) G.reg=s.reg; S.checklist.sel=vi.fam.cl; }
+  if(vi){ const G=vi.fam.all?gHdr():vi.fam.jet?(h.j||(h.j={})):h.g; G.fam=vi.fam.id; G.variant=s.variant; G.eng=s.eng||enginesFor(s.variant)[0]||""; if(s.reg) G.reg=s.reg; if(vi.fam.cl) S.checklist.sel=vi.fam.cl; }
   const u=s.units==="lbs"?"lb":"kg";
   const set=(k,v)=>{ if(v) f[k]=v; };
   set("dep_pm.departure_runway",s.depRwy); set("dep_pm.sid",s.sid);
@@ -4609,7 +4612,7 @@ function importOfp(txt){
     S.perf={to:{},ldg:{}}; perfDefaults(); save("perf");
     applyOfpToBriefing(s);
     const wizzOk=WIZZ_TYPES.includes(s.variant);
-    { const vj=variantInfo(s.variant); if(vj&&vj.fam.jet&&!isJet()){ S.settings.mode="jet"; save("settings"); applyMode(); } else if(vj&&!vj.fam.jet&&isJet()){ S.settings.mode="global"; save("settings"); applyMode(); } else if(s.variant&&!wizzOk&&isWizz()) { S.settings.mode="global"; save("settings"); applyMode(); } }
+    { const vj=variantInfo(s.variant); if(vj&&vj.fam.jet&&!isJet()){ S.settings.mode="jet"; save("settings"); applyMode(); } else if(vj&&!vj.fam.jet&&!vj.fam.all&&isJet()){ S.settings.mode="global"; save("settings"); applyMode(); } else if(s.variant&&!wizzOk&&isWizz()) { S.settings.mode="global"; save("settings"); applyMode(); } }
     render(); toast(`OFP ${s.cs} ${s.from}→${s.to} imported · briefing filled`);
     return true;
   }catch(e){ const el=$("#ofpErr"); if(el) el.textContent=e.message||"Import failed."; return false; }
@@ -5157,6 +5160,9 @@ const PERF_DB={
  "777-300ER":{mtow:351500,mlw:251290,v2:175,vref:149,tofl:3100,lfl:1850,fam:"b777"},
  "777F":{mtow:347800,mlw:260800,v2:178,vref:155,tofl:2900,lfl:2000,fam:"b777"},
  /* business jets — weights & field lengths from Bombardier fact sheets; speeds are estimates */
+ /* A350 — MTOW / MLW from Airbus (high gross weight); field lengths and V-speeds are estimates */
+ "A350-900":{mtow:283000,mlw:207000,v2:158,vref:141,tofl:2600,lfl:1900,fam:"airbus",est:true},
+ "A350-1000":{mtow:322000,mlw:236000,v2:162,vref:146,tofl:2600,lfl:2000,fam:"airbus",est:true},
  "Global 6000":{mtow:45132,mlw:35652,v2:142,vref:118,tofl:1974,lfl:814,fam:"bd",est:true},
  "Global 7500":{mtow:52095,mlw:39735,v2:140,vref:114,tofl:1756,lfl:760,fam:"bd",est:true}
 };
@@ -5354,8 +5360,8 @@ function bindPerfAc(el){
 }
 function renderPerf(el){
   const AC=perfAc(), T=AC.type;
-  if(!T){ el.innerHTML=`<div class="page-head"><span class="title-chip">Performance</span></div>${perfAcCard()}<div class="empty" style="margin-top:10px">Import an OFP, choose the aircraft in the Briefing, or switch to Manual. Supported: A220, A318–A321XLR, 737NG, 757, 777, Global 6000, Global 7500.</div>`; bindPerfAc(el); return; }
-  if(false){ el.innerHTML=`<div class="page-head"><span class="title-chip">Performance</span></div><div class="empty">Select the aircraft in the Briefing (type / variant) to compute performance. Supported: A220, A318–A321XLR, 737NG, 757, 777, Global 6000, Global 7500.</div>`; return; }
+  if(!T){ el.innerHTML=`<div class="page-head"><span class="title-chip">Performance</span></div>${perfAcCard()}<div class="empty" style="margin-top:10px">Import an OFP, choose the aircraft in the Briefing, or switch to Manual. Supported: A220, A318–A321XLR, 737NG, 757, 777, A350, Global 6000, Global 7500.</div>`; bindPerfAc(el); return; }
+  if(false){ el.innerHTML=`<div class="page-head"><span class="title-chip">Performance</span></div><div class="empty">Select the aircraft in the Briefing (type / variant) to compute performance. Supported: A220, A318–A321XLR, 737NG, 757, 777, A350, Global 6000, Global 7500.</div>`; return; }
   const db=PERF_DB[T], F=FLAPS[db.fam]; const P=S.perf;
   const tr=traitsFor(T,AC.eng);
   if(tr.rat&&!P.to.rating) P.to.rating=tr.rat[0][0];
@@ -5392,7 +5398,7 @@ function renderPerf(el){
         <div class="vspd"><div><small>V1</small><b>${to.v1}</b></div><div><small>VR</small><b>${to.vr}</b></div><div><small>V2</small><b>${to.v2}</b></div>
           <div class="thr ${to.ok===false?"bad":""}"><small>THRUST</small><b>${to.ok===false?"NO GO":(["airbus","a220","bd"].includes(db.fam))?(to.flex!=null?"FLEX "+to.flex+"°":"TOGA"):(to.forceToga?"TO":to.rating+(to.flex!=null?" · "+to.flex+"°":""))}</b></div></div>
         ${bar(to.dist,+P.to.tora)}
-        ${db.est?`<div class="perf-note" style="color:var(--amber)">Business-jet model: weights and field lengths from the Bombardier fact sheet, V-speeds estimated — check them against your aircraft's FMS / EFB.</div>`:""}
+        ${db.est?`<div class="perf-note" style="color:var(--amber)">${db.fam==="bd"?"Business-jet model: weights and field lengths from the Bombardier fact sheet, V-speeds estimated":"A350 model: weights from Airbus, field lengths and V-speeds estimated"} — check them against your aircraft's FMS / EFB.</div>`:""}
         <div class="perf-note">${to.forceToga?"Forced full thrust — ":""}TOGA distance ${num(to.toga)} m · pressure alt ${num(to.a.pa)} ft · ISA ${Math.round(to.a.isa)}°C${to.wOver?' · <span class="neg">TOW above MTOW</span>':""}${!P.to.tora?" · enter TORA for FLEX":""}</div>
       </div>
     </section>
