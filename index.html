@@ -1031,6 +1031,21 @@ html.light .mn-row,html.light .mn-kids button{background:#e9ebf0}html.light .mn-
 .atis-ft .sp,.atis-err .sp{flex:1}
 .atis-x{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:6px;font-size:12px;padding:4px 9px}
 
+/* ---- GSX remote ---- */
+.gx-help{padding:20px 22px;max-width:780px}
+.gx-help h3{margin:0 0 10px;font-size:17px}
+.gx-help ol{margin:0 0 16px;padding-left:20px;line-height:1.6;font-size:14px}
+.gx-help p{font-size:14px;line-height:1.55;color:var(--muted)}
+.gx-row{display:flex;gap:10px}.gx-row input{flex:1;min-width:0}
+.gx-big{font-size:15px;padding:14px 22px;margin:6px 0 14px}
+.gx-adv summary{cursor:pointer;color:var(--text);font-size:13.5px;margin-top:6px}
+.gx-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.gx-frame iframe{display:block;width:100%;height:calc(100vh - 260px);min-height:480px;border:0;background:#111}
+html.tabv .gx-frame iframe{height:calc(100vh - 220px)}
+.gx-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--panel2);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.gx-bar .sp{flex:1}
+.gx-dot{width:8px;height:8px;border-radius:50%;background:#2fd27a;box-shadow:0 0 8px #2fd27a}
+
 /* auto light-theme overrides */
 html[data-theme=light] .tab.on{color:var(--text)}
 html[data-theme=light] .badge.grey{background:#e2e5ea}
@@ -1133,6 +1148,7 @@ html[data-theme=light] .fdm-check b{color:var(--text)}
 html[data-theme=light] .fdm-seq span{background:#f5f6f8;color:var(--text)}
 html[data-theme=light] .fdm-seq span.gear{background:#d8f0e2}
 html[data-theme=light] .fdm-timer{background:#f5f6f8}
+html[data-theme=light] .gx-frame iframe{background:#f1f2f5}
 /* ===================== Business Jet profile — "Silver" (light, premium) ===================== */
 html[data-theme=light]{color-scheme:light}
 html[data-theme=light] body{background:linear-gradient(180deg,#f3f4f6 0%,#e4e7eb 100%) fixed}
@@ -3021,6 +3037,7 @@ const isTab=()=>S.settings.ui==="tablet";
 const TG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const TAB_APPS=[
   {id:"briefing",name:"Briefing",bg:"var(--mag)",bg2:"var(--purple)",g:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M8.5 11h7M8.5 15h5"/><path d="M8 11.5l.6.6 1.2-1.2" stroke-width="1.4"/>',go:()=>{ S.briefing.view="brief"; save("briefing"); go("briefing"); },badge:()=>{const [a,b]=briefTotals();return a<b?`${a}/${b}`:"";}},
+  {id:"gsx",name:"GSX",bg:"#f2b33d",bg2:"#b36b00",g:'<rect x="2" y="9" width="13" height="8" rx="1.5"/><path d="M15 11h3l3 3v3h-6M6 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z"/>',go:()=>{ S.briefing.view="gsx"; save("briefing"); go("briefing"); }},
   {id:"navlog",name:"Navlog",bg:"#f3f4f7",bg2:"#a9afbd",g:'<rect x="5" y="3" width="14" height="18" rx="1.5" stroke="#2b2f3a"/><path d="M8 8h8M8 11.5h8M8 15h4" stroke="#2b2f3a"/><path d="M14 19l1-3 5-5 2 2-5 5z" stroke="#c6007e" stroke-width="1.6"/>',go:()=>{ S.briefing.view="navlog"; save("briefing"); go("briefing"); },badge:()=>""},
   {id:"ofp",name:"OFP",bg:"#7b4ddb",bg2:"#3a1f84",g:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',go:()=>go("ofp"),badge:()=>""},
   {id:"wx",name:"Weather",bg:"#2a9fd8",bg2:"#14507a",g:'<path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117.5 18z"/><path d="M9 21l1-2M13 21l1-2"/>',go:()=>{ S.wx.view="wx"; save("wx"); go("wx"); },badge:()=>""},
@@ -3049,7 +3066,7 @@ function appCol(a){ if(S.settings.mode==="jet"&&!S.settings.iconStyle){ const P=
   const P=ICON_PAL[S.settings.mode==="global"?"global":S.settings.mode==="jet"?"jet":"wizz"]; return P[i%P.length]; }
 function iconStyleToggle(){ S.settings.iconStyle=iconProfile()?"standard":"profile"; save("settings"); render(); toast(iconProfile()?`App icons: ${curStyle()?curStyle().name:isWizz()?"Wizz":"Global"} style`:"App icons: Standard"); }
 const appById=id=>TAB_APPS.find(a=>a.id===id);
-function appOf(){ if(current==="briefing") return S.briefing.view==="navlog"?"navlog":"briefing"; if(current==="wx") return S.wx.view==="map"?"map":"wx"; if(current==="checklist") return S.checklist.view==="docs"?"docs":S.checklist.view==="fdm"?"fdm":S.checklist.view==="man"?"man":"checklist"; if(current==="logbook") return S.settings.logView==="stats"?"stats":"log"; return current; }
+function appOf(){ if(current==="briefing") return S.briefing.view==="navlog"?"navlog":S.briefing.view==="gsx"?"gsx":"briefing"; if(current==="wx") return S.wx.view==="map"?"map":"wx"; if(current==="checklist") return S.checklist.view==="docs"?"docs":S.checklist.view==="fdm"?"fdm":S.checklist.view==="man"?"man":"checklist"; if(current==="logbook") return S.settings.logView==="stats"?"stats":"log"; return current; }
 function setUi(m){
   S.settings.ui=m; save("settings"); applyUi();
   if(m==="tablet"){ tabGo("home"); } else { if(current==="home") current=MODULES[0].id; render(); }
@@ -4067,13 +4084,47 @@ function aircraftRowHTML(){
 }
 
 function briefViewSeg(el){
-  const v=S.briefing.view==="navlog"?"navlog":"brief";
-  const h=`<div class="vseg"><button data-v="brief" class="${v==="brief"?"on":""}">${ICON.brief||""}Smart Briefing</button><button data-v="navlog" class="${v==="navlog"?"on":""}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Navlog</button></div>`;
+  const v=["navlog","gsx"].includes(S.briefing.view)?S.briefing.view:"brief";
+  const h=`<div class="vseg"><button data-v="brief" class="${v==="brief"?"on":""}">${ICON.brief||""}Smart Briefing</button><button data-v="navlog" class="${v==="navlog"?"on":""}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Navlog</button><button data-v="gsx" class="${v==="gsx"?"on":""}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="13" height="8" rx="1.5"/><path d="M15 11h3l3 3v3h-6M6 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z"/></svg>GSX</button></div>`;
   return [h,()=>el.querySelectorAll(".vseg button").forEach(b=>b.onclick=()=>{ if(v===b.dataset.v) return; S.briefing.view=b.dataset.v; save("briefing"); render(); window.scrollTo({top:0}); })];
+}
+/* ---- GSX Pro remote: GSX's own web remote (GSX Pro 4.0.6+, Remote control server in GSX Settings) ---- */
+function gsxNorm(u){ u=String(u||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="http://"+u; if(/^http:\/\/[^/:]+\/?$/i.test(u)) u=u.replace(/\/?$/,":8744/"); return u; }
+function renderGsx(el,vseg,vbind){
+  const u=gsxNorm(S.settings.gsxUrl), embed=u&&(/^https:/i.test(u)||location.protocol==="http:");
+  el.innerHTML=`${vseg}
+  <div class="page-head"><span class="title-chip">GSX Remote</span><span class="sp"></span>${u?`<button class="btn ghost" id="gxOpen">Open in a new window ↗</button>`:""}<button class="btn ghost" id="gxSet">${u?"Change address":"Set up"}</button></div>
+  ${!u?`<div class="card gx-help">
+      <h3>Connect GSX Pro to this tablet</h3>
+      <ol>
+        <li>Update GSX Pro to <b>4.0.6 or later</b> (FSDT Installer → Update).</li>
+        <li>In the sim, open <b>GSX Settings</b> and check that the <b>Remote control server</b> is on. GSX shows the address to use there.</li>
+        <li>On the sim PC that address is <span class="mono">http://127.0.0.1:8744</span>. On the tablet, use the PC's network address instead, e.g. <span class="mono">http://192.168.1.20:8744</span> — same Wi-Fi as the PC.</li>
+        <li>Enter it below.</li>
+      </ol>
+      <div class="gx-row"><input id="gxUrl" class="pf-in" placeholder="http://192.168.1.20:8744" inputmode="url" autocapitalize="off" autocomplete="off"><button class="btn mag" id="gxSave">Connect</button></div>
+    </div>`
+  : embed?`<div class="gx-frame"><iframe id="gxIf" src="${esc(u)}" title="GSX Remote" allow="fullscreen"></iframe><div class="gx-bar"><span class="gx-dot"></span><span class="mono">${esc(u)}</span><span class="sp"></span><button class="btn ghost" id="gxReload">⟳ Reload</button></div></div>`
+  : `<div class="card gx-help">
+      <h3>GSX remote — ${esc(u)}</h3>
+      <p>This app is served securely (https), and the iPad does not allow a secure page to show a local, non-secure address (<span class="mono">http://…:8744</span>) inside it. So GSX opens in its own window — tap below and keep it as a second tab, or add it to the Home Screen.</p>
+      <button class="btn mag gx-big" id="gxOpen2">Open GSX Remote ↗</button>
+      <details class="gx-adv"><summary>Show GSX inside this page (advanced)</summary>
+        <p>Give GSX a secure address with a free Cloudflare quick tunnel on the sim PC: install <span class="mono">cloudflared</span>, then run <span class="mono">cloudflared tunnel --url http://localhost:8744</span>. It prints an address like <span class="mono">https://xxxx.trycloudflare.com</span> — enter that address here and GSX appears inside the Briefing. The address changes each time you start the tunnel, and anyone who knows it could use your GSX menu while it runs, so close it after the flight.</p>
+      </details>
+    </div>`}`;
+  vbind();
+  const set=()=>{ const v=prompt("GSX remote address (shown in GSX Settings)",S.settings.gsxUrl||"http://192.168.1.20:8744"); if(v===null) return; S.settings.gsxUrl=gsxNorm(v); save("settings"); render(); };
+  const open=()=>window.open(u,"gsx_remote");
+  const s=$("#gxSave"); if(s) s.onclick=()=>{ const v=gsxNorm($("#gxUrl").value); if(!v){ toast("Enter the address shown in GSX Settings"); return; } S.settings.gsxUrl=v; save("settings"); render(); };
+  const gi=$("#gxUrl"); if(gi) gi.onkeydown=e=>{ if(e.key==="Enter") s.click(); };
+  $("#gxSet").onclick=set; ["#gxOpen","#gxOpen2"].forEach(k=>{ const b=$(k); if(b) b.onclick=open; });
+  const r=$("#gxReload"); if(r) r.onclick=()=>{ const f=$("#gxIf"); if(f) f.src=f.src; };
 }
 function renderBriefing(el){
   const [vseg,vbind]=briefViewSeg(el);
   if(S.briefing.view==="navlog"){ renderNavlog(el,vseg,vbind); return; }
+  if(S.briefing.view==="gsx"){ renderGsx(el,vseg,vbind); return; }
   const h=S.briefing.hdr, f=S.briefing.f;
   const hf=(k,l,cls="",ph="")=>`<div class="fld"><label>${l}</label><input data-h="${k}" class="${cls}" value="${esc(h[k]||"")}" placeholder="${ph}"></div>`;
   el.innerHTML=`${vseg}${fdmBriefBanner()}${jsig()?jxHero():""}
