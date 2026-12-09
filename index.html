@@ -1053,6 +1053,12 @@ html.tabv .gx-frame iframe{height:calc(100vh - 220px)}
 .mpw-ctl{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .mpw-ctl select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
 .mpw-ctl button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px}
+.mpj-t{font-size:13px;letter-spacing:.04em}
+.mpj-l{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-right:auto}
+.mpj-l i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:6px}
+.mpw-ctl input[type=date]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
+.mpw-ctl a{color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;text-decoration:none}
+.mpj-note{font-size:11px;color:var(--muted);padding:6px 10px;background:var(--panel);border-top:1px solid var(--line)}
 
 /* auto light-theme overrides */
 html[data-theme=light] .tab.on{color:var(--text)}
@@ -1846,6 +1852,18 @@ function windySync(){
   $("#mpwOv").value=cfg.wOv||"wind"; $("#mpwLv").value=cfg.wLv||windyLvAuto();
   const s=windySrc(), f=$("#mpwIf"); if(f.dataset.src!==s){ f.dataset.src=s; f.src=s; }
 }
+function jamDate(){ const c=mapCfg().jD; if(c) return c; const d=new Date(Date.now()-864e5); return d.toISOString().slice(0,10); }
+function jamSrc(){
+  const cfg=mapCfg(), R=routeGeo(); if(cfg.jRe&&R){ cfg.jRe=false; mapFitRoute(); }
+  const c=MAP.c||[48,10], z=Math.max(1.5,Math.min(9,(MAP.z||5)-1)).toFixed(1);
+  return `https://gpsjam.org/?lat=${(+c[0]).toFixed(5)}&lon=${(+c[1]).toFixed(5)}&z=${z}&date=${jamDate()}`;
+}
+function jamSync(){
+  const box=document.getElementById("mpJam"); if(!box) return; const on=mapBase()==="gpsjam"&&MAP.view==="2d"; box.hidden=!on; if(!on) return;
+  MAP.root.querySelector(".mp-zoom").style.display="none";
+  const d=$("#mpjD"); d.value=jamDate(); d.max=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  const s=jamSrc(), f=$("#mpjIf"); $("#mpjOpen").href=s; if(f.dataset.src!==s){ f.dataset.src=s; f.src=s; }
+}
 function mapBuild(){
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   MAP.root.innerHTML=`<div class="mp-view">
@@ -1853,7 +1871,7 @@ function mapBuild(){
       <span class="mp-seg">${[["2d","2D map"],["globe","Globe"],["prof","Profile"]].map(([k,l])=>`<button data-v="${k}">${l}</button>`).join("")}</span>
       <span class="mp-chips"><button data-l="wx" title="Wind & temperature on the route">Wind/Temp</button><button data-l="clouds" title="Forecast clouds">Clouds</button><button data-l="radar" title="Rain radar (RainViewer)">Radar</button><button data-l="traffic" title="VATSIM traffic">Traffic</button><button data-l="atc" title="Online VATSIM controllers">ATC</button></span>
       <span class="sp"></span>
-      <span class="mp-seg mp-base"><button data-base="dark">Dark</button><button data-base="silver">Silver</button><button data-base="night">Night</button><button data-base="sat">Satellite</button><button data-base="windy" title="Windy.com weather map">Windy</button></span>
+      <span class="mp-seg mp-base"><button data-base="dark">Dark</button><button data-base="silver">Silver</button><button data-base="night">Night</button><button data-base="sat">Satellite</button><button data-base="windy" title="Windy.com weather map">Windy</button><button data-base="gpsjam" title="GPS jamming / spoofing (GPSJAM.org)">GPS Jam</button></span>
       <button class="mp-b" id="mpPos" title="Position source">${ic("M12 2v3M12 19v3M2 12h3M19 12h3M12 8a4 4 0 100 8 4 4 0 000-8z")}<span>Position</span></button>
       <button class="mp-b" id="mpFol" title="Follow aircraft">${ic("M12 3l7 18-7-4-7 4z")}<span>Follow</span></button>
       <button class="mp-b" id="mpFitB" title="Show whole route">${ic("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}<span>Route</span></button>
@@ -1868,6 +1886,11 @@ function mapBuild(){
       <div class="mp-windy" id="mpWindy" hidden>
         <div class="mpw-ctl"><select id="mpwOv">${WINDY_OV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><select id="mpwLv">${WINDY_LV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><button id="mpwRe" title="Recentre on the route">⟳ Route</button></div>
         <iframe id="mpwIf" title="Windy" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+      <div class="mp-windy mp-jam" id="mpJam" hidden>
+        <div class="mpw-ctl"><b class="mpj-t">GNSS interference</b><span class="mpj-l"><i style="background:#3ccf6e"></i>Low <i style="background:#f2c94c"></i>Medium <i style="background:#e5484d"></i>High</span><input type="date" id="mpjD"><button id="mpjRe" title="Recentre on the route">⟳ Route</button><a id="mpjOpen" target="_blank" rel="noopener">Open GPSJAM ↗</a></div>
+        <iframe id="mpjIf" title="GPSJAM" loading="lazy"></iframe>
+        <div class="mpj-note">Daily map by GPSJAM.org from ADS-B navigation-accuracy reports (previous UTC day). Jamming and spoofing both show as degraded accuracy. If the map stays blank, use “Open GPSJAM ↗”.</div>
       </div>
     </div>
     <div class="mp-strip" id="mpStrip"></div>
@@ -1886,6 +1909,8 @@ function mapBuild(){
   $("#mpwOv").onchange=e=>{ cfg.wOv=e.target.value; mapSave(); windySync(); };
   $("#mpwLv").onchange=e=>{ cfg.wLv=e.target.value; mapSave(); windySync(); };
   $("#mpwRe").onclick=()=>{ cfg.wRe=true; windySync(); };
+  $("#mpjD").onchange=e=>{ cfg.jD=e.target.value||""; mapSave(); jamSync(); };
+  $("#mpjRe").onclick=()=>{ cfg.jRe=true; cfg.jD=""; mapSave(); jamSync(); };
   mapBindGestures();
 }
 function mapSyncUi(){
@@ -1895,7 +1920,7 @@ function mapSyncUi(){
   MAP.root.querySelectorAll("[data-l]").forEach(b=>{ b.classList.toggle("on",!!cfg.layers[b.dataset.l]); b.style.display=((b.dataset.l==="radar"&&MAP.view!=="2d")||(MAP.view==="prof"&&(b.dataset.l==="traffic"||b.dataset.l==="atc")))?"none":""; });
   $("#mpFol").classList.toggle("on",MAP.follow); $("#mpFol").style.display=MAP.view==="prof"?"none":""; $("#mpFitB").style.display=MAP.view==="prof"?"none":"";
   MAP.root.querySelector(".mp-zoom").style.display=MAP.view==="prof"?"none":"";
-  windySync();
+  windySync(); jamSync();
   const R=routeGeo(), em=$("#mpEmpty");
   em.style.display=R?"none":""; em.innerHTML=R?"":`<b>No route yet</b><span>Import your SimBrief OFP (OFP tab → Fetch). If you imported it before this update, fetch it once more so the map gets the waypoint positions.</span>`;
   if(R&&!MAP.c) mapFitRoute();
