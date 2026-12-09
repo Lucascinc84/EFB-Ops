@@ -1100,6 +1100,8 @@ html.tabv .gx-frame iframe{height:calc(100vh - 220px)}
 .m3-rb{background:transparent;border:1px solid var(--mag);color:var(--text);border-radius:6px;font-size:11px;font-weight:800;padding:3px 7px;white-space:nowrap}
 @media(max-width:760px){.m3-card{width:220px;padding:10px 12px}.m3-rt{font-size:22px}.m3-tiles{display:none}.m3-hud{bottom:110px}.m3-bar{flex-wrap:wrap}}
 .maplibregl-ctrl-attrib{font-size:10px!important}
+/* MapLibre's own CSS sets .maplibregl-map{position:relative} — keep the 3D map filling its box */
+.mp3d .m3-map,.mp3d .m3-map.maplibregl-map{position:absolute!important;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important}
 
 /* auto light-theme overrides */
 html[data-theme=light] .tab.on{color:var(--text)}
@@ -2579,10 +2581,13 @@ async function m3Show(){
     const st=document.getElementById("m3St"); if(st) st.textContent="Loading 3D engine…";
     try{ await m3Lib(); }catch(e){ if(st) st.innerHTML=`<b>3D view unavailable</b><span>${IS_SA?"The 3D engine downloads once from the internet — connect and try again.":"The 3D view only works in the standalone app (GitHub)."}</span>`; return; }
     if(st) st.textContent="";
-    const m=new maplibregl.Map({container:"m3Map",style:m3Style(),center:[6,46],zoom:5,pitch:60,maxPitch:80,attributionControl:{compact:true},antialias:true});
-    M3.map=m; m.on("load",()=>{ M3.ready=true; m3ApplySty(); m3Load(); });
+    let m; try{ m=new maplibregl.Map({container:"m3Map",style:m3Style(),center:[6,46],zoom:5,pitch:60,maxPitch:80,attributionControl:{compact:true}}); }
+    catch(e){ if(st) st.innerHTML=`<b>3D view unavailable</b><span>${esc(String(e&&e.message||e))}</span>`; return; }
+    M3.map=m; m.on("load",()=>{ M3.ready=true; m.resize(); m3ApplySty(); m3Load(); });
+    setTimeout(()=>{ try{ m.resize(); }catch(e){} },300);
     m.on("dragstart",()=>{ if(M3.cam!=="free"){ M3.cam="free"; m3Ui(); } });
-    m.on("error",e=>{ /* missing tiles are normal at sea / high zoom */ });
+    m.on("error",e=>{ /* missing tiles are normal at sea / high zoom; report anything else */
+      const msg=String(e&&e.error&&e.error.message||""); if(!M3.ready&&msg&&!/tile|404|Failed to fetch|AJAXError/i.test(msg)){ const s=document.getElementById("m3St"); if(s) s.innerHTML=`<b>3D view error</b><span>${esc(msg)}</span>`; } });
   } else { M3.map.resize(); if(M3.ready){ const k=(routeGeo()||{}).dist+":"+M3.src+":"+(M3.recT?M3.recT.p.length:0); if(k!==M3.key){ M3.key=k; m3Load(); } else m3Frame(true); } }
   m3Loop();
 }
