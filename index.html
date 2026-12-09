@@ -1060,6 +1060,47 @@ html.tabv .gx-frame iframe{height:calc(100vh - 220px)}
 .mpw-ctl a{color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;text-decoration:none}
 .mpj-note{font-size:11px;color:var(--muted);padding:6px 10px;background:var(--panel);border-top:1px solid var(--line)}
 
+/* ===================== 3D route view ===================== */
+.mp3d{position:absolute;inset:0;z-index:7;background:#07090d;overflow:hidden}
+.mp3d[hidden]{display:none}
+.m3-map{position:absolute;inset:0}
+.m3-st{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#cfd3dc;font-size:14px;text-align:center;display:flex;flex-direction:column;gap:6px;z-index:2;pointer-events:none}
+.m3-st span{color:#8b919b;font-size:12.5px;max-width:320px}
+.m3-empty{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(10,12,16,.82);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;max-width:360px;z-index:3;color:#eef0f3;font-size:14px}
+.m3-empty span{color:#9aa0aa;font-size:12.5px}
+.m3-top{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:3}
+.m3-seg{display:inline-flex;background:rgba(12,14,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.m3-seg button{background:transparent;border:0;color:#aab0ba;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px}
+.m3-seg button.on{background:var(--mag);color:#fff}
+.m3-card{position:absolute;right:12px;top:12px;width:290px;z-index:3;background:rgba(14,15,19,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;color:#eef0f3}
+.m3-card:empty{display:none}
+.m3-ch{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.m3-ch small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8b919b}.m3-ch b{font-size:17px;letter-spacing:.06em}
+.m3-rt{font-size:30px;font-weight:300;letter-spacing:.08em;text-align:right;margin:10px 0 4px}.m3-rt span{color:var(--mag);font-size:22px}
+.m3-ac{text-align:right;color:#9aa0aa;font-size:12.5px;margin-bottom:10px}
+.m3-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.m3-t{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.m3-t small{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8b919b}.m3-t b{font-size:15px;font-weight:600}
+.m3-hud{position:absolute;left:12px;bottom:64px;z-index:3;display:flex;gap:6px}
+.m3-hud span{background:rgba(12,14,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;color:#eef0f3}
+.m3-hud small{font-size:9px;letter-spacing:.2em;color:#8b919b}.m3-hud b{font-size:14px;font-family:var(--mono)}
+.m3-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(transparent,rgba(5,6,8,.9) 40%)}
+.m3-bar .sp{flex:1}
+.m3-pb{display:flex;align-items:center;gap:10px;flex:2;min-width:220px}
+.m3-play{width:40px;height:40px;border-radius:10px;border:0;background:#2fd2c0;color:#06231f;font-size:16px;font-weight:900}
+.m3-pb input[type=range]{flex:1;accent-color:#e5484d}
+.m3-pb select{background:rgba(12,14,18,.8);color:#eef0f3;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 8px}
+.m3-time{color:#eef0f3;font-size:13px;min-width:92px}
+.m3-plane{color:#5fdc7a;filter:drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 0 10px currentColor)}
+.m3-pin{display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
+.m3-pin b{font:700 11px var(--mono);color:#fff;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px;letter-spacing:.06em}
+.m3-pin i{order:2;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#fff}
+.m3-pin.arr i{background:var(--mag)}
+.mp.m3on .mp-chips,.mp.m3on #mpPos,.mp.m3on #mpFol,.mp.m3on #mpFitB,.mp.m3on #mpRef,.mp.m3on .mp-leg,.mp.m3on .mp-strip,.mp.m3on .mp-empty{display:none!important}
+.m3-rb{background:transparent;border:1px solid var(--mag);color:var(--text);border-radius:6px;font-size:11px;font-weight:800;padding:3px 7px;white-space:nowrap}
+@media(max-width:760px){.m3-card{width:220px;padding:10px 12px}.m3-rt{font-size:22px}.m3-tiles{display:none}.m3-hud{bottom:110px}.m3-bar{flex-wrap:wrap}}
+.maplibregl-ctrl-attrib{font-size:10px!important}
+
 /* auto light-theme overrides */
 html[data-theme=light] .tab.on{color:var(--text)}
 html[data-theme=light] .badge.grey{background:#e2e5ea}
@@ -1163,6 +1204,8 @@ html[data-theme=light] .fdm-seq span{background:#f5f6f8;color:var(--text)}
 html[data-theme=light] .fdm-seq span.gear{background:#d8f0e2}
 html[data-theme=light] .fdm-timer{background:#f5f6f8}
 html[data-theme=light] .gx-frame iframe{background:#f1f2f5}
+html[data-theme=light] .m3-st{color:var(--text)}
+html[data-theme=light] .m3-pin b{color:var(--text)}
 /* ===================== Business Jet profile — "Silver" (light, premium) ===================== */
 html[data-theme=light]{color-scheme:light}
 html[data-theme=light] body{background:linear-gradient(180deg,#f3f4f6 0%,#e4e7eb 100%) fixed}
@@ -1868,7 +1911,7 @@ function mapBuild(){
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   MAP.root.innerHTML=`<div class="mp-view">
     <div class="mp-bar">
-      <span class="mp-seg">${[["2d","2D map"],["globe","Globe"],["prof","Profile"]].map(([k,l])=>`<button data-v="${k}">${l}</button>`).join("")}</span>
+      <span class="mp-seg">${[["2d","2D map"],["3d","3D"],["globe","Globe"],["prof","Profile"]].map(([k,l])=>`<button data-v="${k}">${l}</button>`).join("")}</span>
       <span class="mp-chips"><button data-l="wx" title="Wind & temperature on the route">Wind/Temp</button><button data-l="clouds" title="Forecast clouds">Clouds</button><button data-l="radar" title="Rain radar (RainViewer)">Radar</button><button data-l="traffic" title="VATSIM traffic">Traffic</button><button data-l="atc" title="Online VATSIM controllers">ATC</button></span>
       <span class="sp"></span>
       <span class="mp-seg mp-base"><button data-base="dark">Dark</button><button data-base="silver">Silver</button><button data-base="night">Night</button><button data-base="sat">Satellite</button><button data-base="windy" title="Windy.com weather map">Windy</button><button data-base="gpsjam" title="GPS jamming / spoofing (GPSJAM.org)">GPS Jam</button></span>
@@ -1883,6 +1926,7 @@ function mapBuild(){
       <div class="mp-leg" id="mpLeg"></div>
       <div class="mp-attr" id="mpAttr"></div>
       <div class="mp-empty" id="mpEmpty"></div>
+      ${m3Build()}
       <div class="mp-windy" id="mpWindy" hidden>
         <div class="mpw-ctl"><select id="mpwOv">${WINDY_OV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><select id="mpwLv">${WINDY_LV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><button id="mpwRe" title="Recentre on the route">⟳ Route</button></div>
         <iframe id="mpwIf" title="Windy" loading="lazy" allow="fullscreen"></iframe>
@@ -1903,9 +1947,9 @@ function mapBuild(){
   $("#mpFol").onclick=()=>{ MAP.follow=!MAP.follow; mapSyncUi(); MAP.dirty=true; };
   $("#mpFitB").onclick=()=>{ MAP.follow=false; mapFitRoute(); mapSyncUi(); };
   $("#mpRef").onclick=()=>{ omFetch(true); if(cfg.layers.radar) rvFetch(true); if(IS_SA) vatPoll(); toast("Updating route weather…"); };
-  $("#mpMax").onclick=()=>{ const v=MAP.root.querySelector(".mp-view"); const on=!v.classList.contains("max"); v.classList.toggle("max",on); document.documentElement.classList.toggle("dv-lock",on); $("#mpMax").classList.toggle("on",on); mapFit(); };
+  $("#mpMax").onclick=()=>{ const v=MAP.root.querySelector(".mp-view"); const on=!v.classList.contains("max"); v.classList.toggle("max",on); document.documentElement.classList.toggle("dv-lock",on); $("#mpMax").classList.toggle("on",on); mapFit(); if(M3.map) setTimeout(()=>M3.map.resize(),60); };
   $("#mpZi").onclick=()=>mapZoomBy(1.6); $("#mpZo").onclick=()=>mapZoomBy(1/1.6);
-  $("#mpPos").onclick=posModal;
+  $("#mpPos").onclick=posModal; m3Bind(MAP.root);
   $("#mpwOv").onchange=e=>{ cfg.wOv=e.target.value; mapSave(); windySync(); };
   $("#mpwLv").onchange=e=>{ cfg.wLv=e.target.value; mapSave(); windySync(); };
   $("#mpwRe").onclick=()=>{ cfg.wRe=true; windySync(); };
@@ -1921,6 +1965,7 @@ function mapSyncUi(){
   $("#mpFol").classList.toggle("on",MAP.follow); $("#mpFol").style.display=MAP.view==="prof"?"none":""; $("#mpFitB").style.display=MAP.view==="prof"?"none":"";
   MAP.root.querySelector(".mp-zoom").style.display=MAP.view==="prof"?"none":"";
   windySync(); jamSync();
+  { const is3=MAP.view==="3d", b3=document.getElementById("mp3d"); if(b3){ b3.hidden=!is3; MAP.root.classList.toggle("m3on",is3); if(is3){ MAP.root.querySelector(".mp-zoom").style.display="none"; m3Show(); } } }
   const R=routeGeo(), em=$("#mpEmpty");
   em.style.display=R?"none":""; em.innerHTML=R?"":`<b>No route yet</b><span>Import your SimBrief OFP (OFP tab → Fetch). If you imported it before this update, fetch it once more so the map gets the waypoint positions.</span>`;
   if(R&&!MAP.c) mapFitRoute();
@@ -2167,7 +2212,7 @@ function drawProfile(ctx,R){
   ctx.fillStyle="#6c707c"; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign="left"; ctx.fillText(`${Math.round(R.dist)} NM`,L,T+ph+26); 
   const p=smoothPos(curPos(R)); if(p){ const at=alongTrack(R,p.lat,p.lon); const x=X(at.d), y=Y(p.alt); ctx.strokeStyle="rgba(255,212,0,.5)"; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,T+ph); ctx.stroke(); ctx.setLineDash([]); planeIcon(ctx,x,y,90,p.src,1); }
 }
-function mapDraw(){
+function mapDraw(){ if(MAP.view==="3d") return;
   const ctx=MAP.ctx; if(!ctx||!MAP.w) return; const R=routeGeo(); if(!MAP.c) mapFitRoute();
   ctx.setTransform(MAP.dpr,0,0,MAP.dpr,0,0); ctx.clearRect(0,0,MAP.w,MAP.h);
   if(MAP.view==="globe") drawGlobe(ctx,R); else if(MAP.view==="prof"&&R) drawProfile(ctx,R); else draw2d(ctx,R);
@@ -2380,6 +2425,197 @@ async function pilotModal(p){
   if(!full){ const rel=relayUrl(); if(rel){ try{ const r=await fetch(`${rel}/vatsim/pilot?cs=${encodeURIComponent(p[0])}`); if(r.ok){ const j=await r.json(); if(j&&j.callsign) full=j; } }catch(_){} } }
   show(full||{}); const l=$("#plLoad"); if(l) l.remove();
 }
+
+/* ===================== 3D route view (MapLibre GL, free) + flight track recorder ===================== */
+const M3={lib:null,map:null,ready:false,src:"plan",trk:null,meta:null,t:0,T:0,play:false,speed:60,cam:"follow",sty:"sat",raf:0,lt:0,plane:null,mk:[],brg:0,z:9,key:""};
+const M3_VER="4.7.1";
+function m3Lib(){
+  if(window.maplibregl) return Promise.resolve(window.maplibregl);
+  return M3.lib||(M3.lib=new Promise((res,rej)=>{
+    const css=document.createElement("link"); css.rel="stylesheet"; css.href=`https://cdn.jsdelivr.net/npm/maplibre-gl@${M3_VER}/dist/maplibre-gl.css`; document.head.appendChild(css);
+    const s=document.createElement("script"); s.src=`https://cdn.jsdelivr.net/npm/maplibre-gl@${M3_VER}/dist/maplibre-gl.js`;
+    s.onload=()=>window.maplibregl?res(window.maplibregl):rej(new Error("lib")); s.onerror=()=>{ M3.lib=null; rej(new Error("net")); }; document.head.appendChild(s); }));
+}
+/* ---------- recorder: saves your real VATSIM track while the app is open ---------- */
+const trkDay=ms=>new Date(ms||Date.now()).toISOString().slice(0,10);
+const trkCs=cs=>String(cs||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const trkKey=(cs,day)=>LS+"trk:"+trkCs(cs)+":"+day;
+function trkGet(cs,day){ try{ return JSON.parse(localStorage.getItem(trkKey(cs,day))||"null"); }catch(e){ return null; } }
+function trkFor(f){ // logbook entry -> recorded track
+  if(!f||!f.date) return null; let t=trkGet(f.cs,f.date); if(t&&t.p&&t.p.length>1) return t;
+  try{ const pre=LS+"trk:", hits=Object.keys(localStorage).filter(k=>k.startsWith(pre)&&k.endsWith(":"+f.date)); if(hits.length===1){ t=JSON.parse(localStorage.getItem(hits[0])); if(t&&t.p&&t.p.length>1) return t; } }catch(e){}
+  return null;
+}
+function trkRecord(){
+  const v=MAP.vat; if(!v||Date.now()-v.at>60e3) return; const R=routeGeo(); const cs=R&&R.cs; if(!cs) return;
+  const day=trkDay(), k=trkKey(cs,day); let T=trkGet(cs,day)||{cs:trkCs(cs),day,dep:R.dep&&R.dep.id,arr:R.arr&&R.arr.id,ac:(currentAc().type||""),reg:(currentAc().reg||""),p:[]};
+  const l=T.p[T.p.length-1], now=Math.round(v.at/1000);
+  if(l&&l[0]===now) return;
+  if(l&&hav([l[1],l[2]],[v.lat,v.lon])<0.25&&Math.abs(l[3]-v.alt)<150&&now-l[0]<120) return;
+  T.p.push([now,+v.lat.toFixed(5),+v.lon.toFixed(5),Math.round(v.alt),Math.round(v.gs),Math.round(v.hdg)]); if(T.p.length>4000) T.p.splice(1,1);
+  try{ localStorage.setItem(k,JSON.stringify(T)); }catch(e){ /* storage full: keep going without saving */ }
+}
+setInterval(async()=>{ if(document.hidden||!IS_SA||!relayUrl()||!routeGeo()) return; if(!MAP.vat||Date.now()-MAP.vatAt>25e3){ try{ await vatPoll(); }catch(e){} } trkRecord(); },20000);
+
+/* ---------- track sources ---------- */
+function m3FromPlan(){
+  const R=routeGeo(); if(!R) return null; const T=R.ete||R.pts[R.pts.length-1].t||0; const P=[];
+  if(T>0){ const n=Math.min(900,Math.max(120,Math.round(T/20))); for(let i=0;i<=n;i++){ const q=routeAtTime(R,T*i/n); P.push({t:T*i/n,lat:q.lat,lon:q.lon,alt:q.alt||0}); } }
+  else { const n=400; for(let i=0;i<=n;i++){ const q=routeAtDist(R,R.dist*i/n); P.push({t:i*30,lat:q.lat,lon:q.lon,alt:q.alt||0}); } }
+  return {pts:P,meta:{cs:R.cs,dep:R.dep&&R.dep.id,arr:R.arr&&R.arr.id,ac:currentAc().type,reg:currentAc().reg,kind:"Planned route"}};
+}
+function m3FromRec(T,f){
+  if(!T||!T.p||T.p.length<2) return null; const t0=T.p[0][0];
+  const P=T.p.map(p=>({t:p[0]-t0,lat:p[1],lon:p[2],alt:p[3],gs:p[4],hdg:p[5]}));
+  const m=f?{cs:f.cs,dep:f.from,arr:f.to,ac:f.type,reg:f.reg,date:f.date,block:f.dep&&f.arr?f.dep+" → "+f.arr:"",bt:typeof blockMin==="function"?hhmm(blockMin(f)):"",lr:f.lr,kind:"Recorded flight"}
+              :{cs:T.cs,dep:T.dep,arr:T.arr,ac:T.ac,reg:T.reg,date:T.day,kind:"Live track"};
+  return {pts:P,meta:m};
+}
+function m3Prep(D){ let d=0; D.pts.forEach((p,i)=>{ if(i){ const a=D.pts[i-1]; d+=hav([a.lat,a.lon],[p.lat,p.lon]); if(p.hdg==null) p.hdg=brg([a.lat,a.lon],[p.lat,p.lon]); } p.d=d; }); if(D.pts.length>1&&D.pts[0].hdg==null) D.pts[0].hdg=D.pts[1].hdg; D.dist=d; D.T=D.pts[D.pts.length-1].t; D.maxAlt=Math.max(...D.pts.map(p=>p.alt||0)); return D; }
+function m3At(D,t){ const P=D.pts; if(t<=0) return P[0]; if(t>=D.T) return P[P.length-1];
+  let lo=0,hi=P.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(P[m].t<=t) lo=m; else hi=m; } const a=P[lo],b=P[hi],f=b.t>a.t?(t-a.t)/(b.t-a.t):0;
+  let dh=((b.hdg-a.hdg+540)%360)-180; return {lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,alt:a.alt+(b.alt-a.alt)*f,hdg:(a.hdg+dh*f+360)%360,d:a.d+(b.d-a.d)*f,gs:b.gs!=null?b.gs:(b.t>a.t?(b.d-a.d)/((b.t-a.t)/3600):0)}; }
+const M3_COL=[[0,"#ffffff"],[3000,"#c9f7d3"],[10000,"#5fdc7a"],[20000,"#b5e15a"],[30000,"#f2c94c"],[40000,"#ff9f43"]];
+function m3Col(a){ a=Math.max(0,a||0); for(let i=1;i<M3_COL.length;i++){ if(a<=M3_COL[i][0]){ const [a0,c0]=M3_COL[i-1],[a1,c1]=M3_COL[i], f=(a-a0)/(a1-a0); return hexMix(c0,c1,f); } } return M3_COL[M3_COL.length-1][1]; }
+function m3Gradient(D){
+  const st=[]; let last=-1; const n=Math.min(60,D.pts.length), step=(D.pts.length-1)/Math.max(1,n-1);
+  for(let k=0;k<n;k++){ const p=D.pts[Math.round(k*step)], pr=D.dist?p.d/D.dist:k/(n-1); if(pr<=last) continue; last=pr; st.push(pr,m3Col(p.alt)); }
+  if(st.length<4) return "#5fdc7a"; return ["interpolate",["linear"],["line-progress"],...st];
+}
+/* ---------- map ---------- */
+function m3Style(){
+  const eox=y=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${y}_3857/default/g/{z}/{y}/{x}.jpg`;
+  return {version:8,
+    sources:{
+      sat:{type:"raster",tiles:[eox(2024)],tileSize:256,maxzoom:14,attribution:'<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)'},
+      lbl:{type:"raster",tiles:["https://tiles.maps.eox.at/wmts/1.0.0/overlay_bright_3857/default/g/{z}/{y}/{x}.png"],tileSize:256,maxzoom:16,attribution:"Overlay © OpenStreetMap contributors"},
+      dem:{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:13,attribution:"Terrain tiles: Mapzen / AWS Open Data"},
+      dem2:{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:13}
+    },
+    layers:[
+      {id:"bg",type:"background",paint:{"background-color":"#07090d"}},
+      {id:"sat",type:"raster",source:"sat",paint:{"raster-fade-duration":200}},
+      {id:"hs",type:"hillshade",source:"dem2",paint:{"hillshade-exaggeration":0.35,"hillshade-shadow-color":"#000000","hillshade-highlight-color":"#ffffff","hillshade-accent-color":"#000000"}},
+      {id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":0.75}}
+    ],
+    terrain:{source:"dem",exaggeration:1.5}};
+}
+function m3ApplySty(){
+  const m=M3.map; if(!m||!M3.ready) return; const s=M3.sty;
+  const P={sat:{sat:0,bri:1,con:0,hs:0},dark:{sat:-0.55,bri:0.55,con:0.1,hs:0.25},charcoal:{sat:-1,bri:0.33,con:0.2,hs:0.45}}[s]||{sat:0,bri:1,con:0,hs:0};
+  m.setPaintProperty("sat","raster-saturation",P.sat); m.setPaintProperty("sat","raster-brightness-max",P.bri); m.setPaintProperty("sat","raster-contrast",P.con);
+  m.setPaintProperty("hs","hillshade-exaggeration",P.hs); m.setLayoutProperty("hs","visibility",P.hs?"visible":"none");
+  m.setPaintProperty("lbl","raster-opacity",s==="sat"?0.75:0.55);
+  document.querySelectorAll("[data-m3s]").forEach(b=>b.classList.toggle("on",b.dataset.m3s===s));
+}
+function m3SetData(D){
+  const m=M3.map; if(!m||!M3.ready||!D) return;
+  const line={type:"Feature",properties:{},geometry:{type:"LineString",coordinates:D.pts.map(p=>[p.lon,p.lat])}};
+  if(m.getSource("rt")){ m.getSource("rt").setData(line); } else {
+    m.addSource("rt",{type:"geojson",data:line,lineMetrics:true});
+    m.addLayer({id:"rt-glow",type:"line",source:"rt",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#000","line-opacity":0.35,"line-width":10,"line-blur":6}});
+    m.addLayer({id:"rt",type:"line",source:"rt",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],4,2.5,10,5,14,7],"line-gradient":"#5fdc7a"}});
+  }
+  m.setPaintProperty("rt","line-gradient",m3Gradient(D));
+  M3.mk.forEach(x=>x.remove()); M3.mk=[];
+  const pin=(p,lab,cl)=>{ const e=document.createElement("div"); e.className="m3-pin "+cl; e.innerHTML=`<i></i><b>${esc(lab||"")}</b>`; M3.mk.push(new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat([p.lon,p.lat]).addTo(m)); };
+  const a=D.pts[0], b=D.pts[D.pts.length-1]; pin(a,D.meta.dep,"dep"); pin(b,D.meta.arr,"arr");
+  if(!M3.plane){ const e=document.createElement("div"); e.className="m3-plane"; e.innerHTML=`<svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" stroke="#000" stroke-width=".6" d="M12 2c.8 0 1.3.9 1.3 2v5.2l8 4.6v2l-8-2.4v4.8l2.2 1.6v1.6L12 20.3l-3.5 1.1v-1.6l2.2-1.6v-4.8l-8 2.4v-2l8-4.6V4c0-1.1.5-2 1.3-2z"/></svg>`;
+    M3.plane=new maplibregl.Marker({element:e,rotationAlignment:"map",pitchAlignment:"map"}).setLngLat([a.lon,a.lat]).addTo(m); }
+}
+function m3Card(){
+  const D=M3.trk, el=document.getElementById("m3Card"); if(!el) return; if(!D){ el.innerHTML=""; return; } const m=D.meta;
+  const tile=(k,v)=>v?`<div class="m3-t"><small>${k}</small><b>${esc(v)}</b></div>`:"";
+  el.innerHTML=`<div class="m3-ch"><small>${esc(m.kind||"Flight")}</small><b>${esc(m.cs||"—")}</b></div>
+    <div class="m3-rt">${esc(m.dep||"—")} <span>→</span> ${esc(m.arr||"—")}</div>
+    <div class="m3-ac">${esc([m.reg,m.ac].filter(Boolean).join(" · ")||"")}</div>
+    <div class="m3-tiles">${tile("Date",m.date?fdate(m.date):"")}${tile("Block",m.bt||"")}${tile("Distance",Math.round(D.dist)+" NM")}${tile("Max alt",D.maxAlt>1500?"FL"+String(Math.round(D.maxAlt/100)).padStart(3,"0"):"")}${m.lr?tile("LDG rate","-"+Math.abs(m.lr)+" fpm"):""}</div>`;
+}
+function m3Load(){
+  const R=routeGeo(), src=M3.src; let D=null;
+  if(src==="rec"&&M3.recT) D=m3FromRec(M3.recT,M3.meta);
+  else if(src==="live"){ const cs=R&&R.cs; D=cs?m3FromRec(trkGet(cs,trkDay()),null):null; }
+  else D=m3FromPlan();
+  M3.trk=D?m3Prep(D):null; M3.t=src==="live"&&M3.trk?M3.trk.T:0;
+  m3SetData(M3.trk); m3Card(); m3Ui(); m3Frame(true);
+}
+function m3Ui(){
+  const D=M3.trk, sl=document.getElementById("m3Sl"); if(!sl) return;
+  document.querySelectorAll("[data-m3src]").forEach(b=>b.classList.toggle("on",b.dataset.m3src===M3.src));
+  document.querySelectorAll("[data-m3cam]").forEach(b=>b.classList.toggle("on",b.dataset.m3cam===M3.cam));
+  const live=M3.src==="live"; document.getElementById("m3Pb").style.display=live?"none":"";
+  sl.max=D?Math.round(D.T):0; sl.value=Math.round(M3.t); document.getElementById("m3Play").textContent=M3.play?"❚❚":"▶";
+  const e=document.getElementById("m3Empty"); if(e){ e.style.display=D?"none":""; e.innerHTML=D?"":M3.src==="live"?`<b>No live track yet</b><span>Connect to VATSIM with the callsign of your OFP — your position is recorded every 20 s while the app is open.</span>`:M3.src==="rec"?`<b>No recorded flight</b><span>Open a flight in the Flight Log that was flown with the app open and connected to VATSIM.</span>`:`<b>No route yet</b><span>Import your SimBrief OFP to fly over the planned route in 3D.</span>`; }
+}
+const m3Z=alt=>alt<1500?12.6:alt<6000?11.4:alt<15000?10.3:9.4;
+function m3Frame(force){
+  const D=M3.trk, m=M3.map; if(!m||!M3.ready||!D) return;
+  let q;
+  if(M3.src==="live"&&MAP.vat&&Date.now()-MAP.vatAt<90e3) q={lat:MAP.vat.lat,lon:MAP.vat.lon,alt:MAP.vat.alt,hdg:MAP.vat.hdg,gs:MAP.vat.gs,d:D.dist};
+  else q=m3At(D,M3.t);
+  M3.plane&&M3.plane.setLngLat([q.lon,q.lat]).setRotation(q.hdg||0);
+  if(M3.plane){ M3.plane.getElement().style.color=m3Col(q.alt); }
+  const tl=document.getElementById("m3Time"); if(tl){ const f=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0"); }; tl.textContent=M3.src==="live"?"LIVE":`${f(M3.t)} / ${f(D.T)}`; }
+  const hd=document.getElementById("m3Hud"); if(hd) hd.innerHTML=`<span><small>ALT</small><b>${q.alt>1500?"FL"+String(Math.round(q.alt/100)).padStart(3,"0"):Math.round(q.alt)+" ft"}</b></span><span><small>GS</small><b>${Math.round(q.gs||0)} kt</b></span><span><small>HDG</small><b>${String(Math.round(q.hdg||0)).padStart(3,"0")}°</b></span><span><small>TO GO</small><b>${Math.max(0,Math.round(D.dist-(q.d||0)))} NM</b></span>`;
+  const sl=document.getElementById("m3Sl"); if(sl&&document.activeElement!==sl) sl.value=Math.round(M3.t);
+  if(M3.cam==="free"&&!force) return;
+  const zt=m3Z(q.alt||0); M3.z=force?zt:M3.z+(zt-M3.z)*0.04;
+  let tb=q.hdg||0; if(M3.cam==="cine") tb=((performance.now()/1000)*6)%360;
+  let db=((tb-M3.brg+540)%360)-180; M3.brg=force?tb:(M3.brg+db*0.06+360)%360;
+  m.jumpTo({center:[q.lon,q.lat],zoom:M3.z,bearing:M3.brg,pitch:M3.cam==="cine"?68:62});
+}
+function m3Loop(){
+  if(M3.raf) return;
+  const step=ts=>{ const vis=MAP.view==="3d"&&MAP.root&&MAP.root.isConnected&&!document.hidden; if(!vis){ M3.raf=0; return; }
+    const dt=M3.lt?Math.min(0.2,(ts-M3.lt)/1000):0; M3.lt=ts;
+    if(M3.play&&M3.trk&&M3.src!=="live"){ M3.t+=dt*M3.speed; if(M3.t>=M3.trk.T){ M3.t=M3.trk.T; M3.play=false; m3Ui(); } }
+    if(M3.play||M3.cam!=="free"||M3.src==="live") m3Frame(false);
+    M3.raf=requestAnimationFrame(step); };
+  M3.lt=0; M3.raf=requestAnimationFrame(step);
+}
+async function m3Show(){
+  const box=document.getElementById("mp3d"); if(!box) return;
+  if(!M3.map){
+    const st=document.getElementById("m3St"); if(st) st.textContent="Loading 3D engine…";
+    try{ await m3Lib(); }catch(e){ if(st) st.innerHTML=`<b>3D view unavailable</b><span>${IS_SA?"The 3D engine downloads once from the internet — connect and try again.":"The 3D view only works in the standalone app (GitHub)."}</span>`; return; }
+    if(st) st.textContent="";
+    const m=new maplibregl.Map({container:"m3Map",style:m3Style(),center:[6,46],zoom:5,pitch:60,maxPitch:80,attributionControl:{compact:true},antialias:true});
+    M3.map=m; m.on("load",()=>{ M3.ready=true; m3ApplySty(); m3Load(); });
+    m.on("dragstart",()=>{ if(M3.cam!=="free"){ M3.cam="free"; m3Ui(); } });
+    m.on("error",e=>{ /* missing tiles are normal at sea / high zoom */ });
+  } else { M3.map.resize(); if(M3.ready){ const k=(routeGeo()||{}).dist+":"+M3.src+":"+(M3.recT?M3.recT.p.length:0); if(k!==M3.key){ M3.key=k; m3Load(); } else m3Frame(true); } }
+  m3Loop();
+}
+function m3Build(){
+  return `<div class="mp3d" id="mp3d" hidden>
+    <div id="m3Map" class="m3-map"></div>
+    <div class="m3-st" id="m3St"></div>
+    <div class="m3-empty" id="m3Empty" style="display:none"></div>
+    <div class="m3-top">
+      <span class="m3-seg">${[["plan","Planned route"],["live","Live"],["rec","Replay"]].map(([k,l])=>`<button data-m3src="${k}">${l}</button>`).join("")}</span>
+      <span class="m3-seg">${[["sat","Satellite"],["dark","Dark"],["charcoal","Charcoal"]].map(([k,l])=>`<button data-m3s="${k}">${l}</button>`).join("")}</span>
+    </div>
+    <div class="m3-card" id="m3Card"></div>
+    <div class="m3-hud" id="m3Hud"></div>
+    <div class="m3-bar">
+      <span id="m3Pb" class="m3-pb"><button id="m3Play" class="m3-play">▶</button><input type="range" id="m3Sl" min="0" max="0" value="0" step="1"><select id="m3Sp">${[10,30,60,120,300].map(x=>`<option value="${x}" ${x===M3.speed?"selected":""}>×${x}</option>`).join("")}</select></span>
+      <span class="m3-time mono" id="m3Time"></span><span class="sp"></span>
+      <span class="m3-seg">${[["follow","Follow"],["cine","Cinematic"],["free","Free"]].map(([k,l])=>`<button data-m3cam="${k}">${l}</button>`).join("")}</span>
+    </div>
+  </div>`;
+}
+function m3Bind(root){
+  root.querySelectorAll("[data-m3src]").forEach(b=>b.onclick=()=>{ if(b.dataset.m3src==="rec"&&!M3.recT){ const L=(S.flights.list||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))); const f=L.find(x=>trkFor(x)); if(!f){ toast("No recorded flight yet — fly connected to VATSIM with the app open"); return; } M3.recT=trkFor(f); M3.meta=f; }
+    M3.src=b.dataset.m3src; M3.play=false; m3Load(); m3Loop(); });
+  root.querySelectorAll("[data-m3s]").forEach(b=>b.onclick=()=>{ M3.sty=b.dataset.m3s; mapCfg().m3s=M3.sty; mapSave(); m3ApplySty(); });
+  root.querySelectorAll("[data-m3cam]").forEach(b=>b.onclick=()=>{ M3.cam=b.dataset.m3cam; m3Ui(); m3Frame(true); m3Loop(); });
+  root.querySelector("#m3Play").onclick=()=>{ if(!M3.trk) return; if(M3.t>=M3.trk.T) M3.t=0; M3.play=!M3.play; if(M3.play&&M3.cam==="free") M3.cam="follow"; m3Ui(); m3Loop(); };
+  const sl=root.querySelector("#m3Sl"); sl.oninput=()=>{ M3.t=+sl.value; m3Frame(true); };
+  root.querySelector("#m3Sp").onchange=e=>{ M3.speed=+e.target.value; };
+  M3.sty=mapCfg().m3s||(typeof isJet==="function"&&isJet()?"charcoal":"sat");
+}
+function m3Replay(f){ const T=trkFor(f); if(!T){ toast("No recorded track for this flight"); return; } M3.recT=T; M3.meta=f; M3.src="rec"; M3.play=false; M3.key="";
+  closeModal&&closeModal(); const c=mapCfg(); c.view="3d"; MAP.view="3d"; mapSave(); S.wx.view="map"; save("wx"); go("wx"); }
 
 /* ===================== Documents: PDF / image viewer with annotations (tablet app) ===================== */
 const DOCS={root:null,list:[],cur:null,pdf:null,urls:[],zoom:1,mode:"read",tool:"hl",color:"#ffd400",hist:[],fut:[],obs:null,scroller:null,max:false,sizes:[],loaded:false};
@@ -4485,13 +4721,14 @@ function renderLog(el){
     <tbody>${list.map(f=>`<tr class="row" data-id="${esc(f.id)}">
       <td class="c-date">${fdate(f.date)}</td><td class="c-type">${esc(f.type||"—")}${f.reg?`<small>${esc(f.reg)}</small>`:""}</td><td class="c-cs">${esc(f.cs)}</td>
       <td class="route"><b>${esc(f.from||"····")}</b><i>→</i><b>${esc(f.to||"····")}</b></td>
-      <td class="c-times">${f.dep&&f.arr?esc(f.dep)+" – "+esc(f.arr):"—"}</td><td class="blk">${hhmm(blockMin(f))}${f.lr?`<small>${landChip(f.lr,true)}</small>`:""}</td><td>›</td></tr>`).join("")}</tbody>
+      <td class="c-times">${f.dep&&f.arr?esc(f.dep)+" – "+esc(f.arr):"—"}</td><td class="blk">${hhmm(blockMin(f))}${f.lr?`<small>${landChip(f.lr,true)}</small>`:""}</td><td>${trkFor(f)?`<button class="m3-rb" data-r3="${esc(f.id)}" title="Replay in 3D">▶ 3D</button>`:"›"}</td></tr>`).join("")}</tbody>
     <tfoot><tr><td colspan="5" style="text-align:right">${q?"TOTAL (filtered)":"TOTAL TIME"}</td><td colspan="2"><b>${hhmm(shown)}</b></td></tr></tfoot>
   </table></div>`:`<div class="empty">${q?"no matching flights":"no flights yet"}</div>`}`;
   vbind();
   const s=$("#lSearch");
   s.addEventListener("input",()=>{logQuery=s.value;const pos=s.selectionStart;render();const n=$("#lSearch");n.focus();n.setSelectionRange(pos,pos)});
   el.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>flightForm(S.flights.list.find(f=>f.id===tr.dataset.id)));
+  el.querySelectorAll("[data-r3]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); m3Replay(S.flights.list.find(f=>f.id===b.dataset.r3)); });
   $("#lAdd").onclick=()=>{const ac=currentAc();flightForm(null,{type:ac.type,eng:ac.eng,reg:ac.reg})};
   $("#lCsv").onclick=()=>{
     const csv=["date,type,engine,registration,callsign,from,to,departure,arrival,block,remarks"].concat(sortedFlights().map(f=>[fdate(f.date),f.type,`"${f.eng||""}"`,f.reg||"",f.cs,f.from,f.to,f.dep,f.arr,hhmm(blockMin(f)),`"${(f.rmk||"").replace(/"/g,'""')}"`].join(","))).join("\n");
@@ -4528,7 +4765,7 @@ function flightForm(fl,prefill){
     <div class="err" id="ferr"></div>
     <datalist id="regList">${allRegs.map(r=>`<option value="${r}">`).join("")}</datalist>
   </form>
-  <div class="modal-f">${fl?'<button class="btn danger" id="fDel">Delete</button>':""}<span class="sp"></span>
+  <div class="modal-f">${fl?'<button class="btn danger" id="fDel">Delete</button>':""}${fl&&trkFor(fl)?'<button class="btn ghost" id="fR3">▶ Replay 3D</button>':""}<span class="sp"></span>
     <button class="btn ghost" data-close>Cancel</button><button class="btn mag" id="fSave">${fl?"Save":"Add flight"}</button></div>`);
   const form=$("#ff");
   $("#modal").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
@@ -4552,7 +4789,7 @@ function flightForm(fl,prefill){
     if(fl){Object.assign(fl,d)} else {S.flights.list.push(Object.assign({id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)},d))}
     save("flights"); closeModal(); logQuery=""; go("logbook"); toast(fl?"Flight updated":"Flight added to logbook"); setTimeout(checkBadges,400);
   };
-  form.onsubmit=submit; $("#fSave").onclick=submit;
+  form.onsubmit=submit; $("#fSave").onclick=submit; { const r3=$("#fR3"); if(r3) r3.onclick=()=>m3Replay(fl); }
   if(fl) $("#fDel").onclick=()=>confirmBox("Delete flight",`Delete ${fl.cs}${fl.from?" "+fl.from+" → "+fl.to:""} on ${fdate(fl.date)}?`,"Delete",()=>{
     S.flights.list=S.flights.list.filter(x=>x!==fl); save("flights"); render(); toast("Flight deleted");
   });
