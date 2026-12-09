@@ -1046,6 +1046,14 @@ html.tabv .gx-frame iframe{height:calc(100vh - 220px)}
 .gx-bar .sp{flex:1}
 .gx-dot{width:8px;height:8px;border-radius:50%;background:#2fd27a;box-shadow:0 0 8px #2fd27a}
 
+/* ---- Windy background on the map ---- */
+.mp-windy{position:absolute;inset:0;z-index:6;background:#0b0c10;display:flex;flex-direction:column}
+.mp-windy[hidden]{display:none}
+.mp-windy iframe{flex:1;width:100%;border:0;display:block}
+.mpw-ctl{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mpw-ctl select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+.mpw-ctl button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px}
+
 /* auto light-theme overrides */
 html[data-theme=light] .tab.on{color:var(--text)}
 html[data-theme=light] .badge.grey{background:#e2e5ea}
@@ -1821,6 +1829,23 @@ function mapFit(){ const v=MAP.root&&MAP.root.querySelector(".mp-view"); if(!v) 
   if(v.classList.contains("max")) v.style.height=""; else { const top=v.getBoundingClientRect().top; v.style.height=Math.max(360,window.innerHeight-Math.max(0,top)-12)+"px"; }
   const cv=MAP.cv; if(!cv) return; const r=cv.parentElement.getBoundingClientRect(); MAP.dpr=Math.min(window.devicePixelRatio||1,2.5); MAP.w=Math.max(10,r.width); MAP.h=Math.max(10,r.height);
   cv.width=Math.round(MAP.w*MAP.dpr); cv.height=Math.round(MAP.h*MAP.dpr); cv.style.width=MAP.w+"px"; cv.style.height=MAP.h+"px"; MAP.dirty=true; }
+/* Windy.com embed as a map background (free widget — Windy draws its own logo/attribution) */
+const WINDY_OV=[["wind","Wind"],["gust","Wind gusts"],["rain","Rain, thunder"],["clouds","Clouds"],["lclouds","Low clouds"],["temp","Temperature"],["cape","CAPE index"],["pressure","Pressure"],["rh","Humidity"],["visibility","Visibility"]];
+const WINDY_LV=[["surface","Surface"],["850h","FL050 · 850 hPa"],["700h","FL100 · 700 hPa"],["500h","FL180 · 500 hPa"],["300h","FL300 · 300 hPa"],["250h","FL340 · 250 hPa"],["200h","FL390 · 200 hPa"]];
+function windyLvAuto(){ const s=S.ofp&&S.ofp.sum, fl=+(s&&(s.fl||(s.geo&&s.geo.fl)))||0; if(!fl) return "surface"; return fl>=370?"200h":fl>=320?"250h":fl>=260?"300h":fl>=150?"500h":fl>=80?"700h":"850h"; }
+function windySrc(){
+  const cfg=mapCfg(), R=routeGeo(); let c=MAP.c||[48,10], z=Math.round(Math.max(3,Math.min(11,MAP.z||5)));
+  if(cfg.wRe&&R){ cfg.wRe=false; mapFitRoute(); c=MAP.c; z=Math.round(Math.max(3,Math.min(11,MAP.z))); }
+  const ov=cfg.wOv||"wind", lv=cfg.wLv||windyLvAuto(), d=R?R.arr:null, f=n=>(+n).toFixed(3);
+  return `https://embed.windy.com/embed2.html?lat=${f(c[0])}&lon=${f(c[1])}${d?`&detailLat=${f(d.lat)}&detailLon=${f(d.lon)}`:""}&zoom=${z}&level=${lv}&overlay=${ov}&product=ecmwf&menu=&message=true&marker=${d?"true":""}&calendar=now&pressure=${ov==="wind"||ov==="gust"?"true":""}&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1`;
+}
+function windySync(){
+  const box=document.getElementById("mpWindy"); if(!box) return; const on=mapBase()==="windy"&&MAP.view==="2d"; box.hidden=!on;
+  MAP.root.querySelector(".mp-zoom").style.display=on||MAP.view==="prof"?"none":"";
+  if(!on) return; const cfg=mapCfg();
+  $("#mpwOv").value=cfg.wOv||"wind"; $("#mpwLv").value=cfg.wLv||windyLvAuto();
+  const s=windySrc(), f=$("#mpwIf"); if(f.dataset.src!==s){ f.dataset.src=s; f.src=s; }
+}
 function mapBuild(){
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   MAP.root.innerHTML=`<div class="mp-view">
@@ -1828,7 +1853,7 @@ function mapBuild(){
       <span class="mp-seg">${[["2d","2D map"],["globe","Globe"],["prof","Profile"]].map(([k,l])=>`<button data-v="${k}">${l}</button>`).join("")}</span>
       <span class="mp-chips"><button data-l="wx" title="Wind & temperature on the route">Wind/Temp</button><button data-l="clouds" title="Forecast clouds">Clouds</button><button data-l="radar" title="Rain radar (RainViewer)">Radar</button><button data-l="traffic" title="VATSIM traffic">Traffic</button><button data-l="atc" title="Online VATSIM controllers">ATC</button></span>
       <span class="sp"></span>
-      <span class="mp-seg mp-base"><button data-base="dark">Dark</button><button data-base="silver">Silver</button><button data-base="night">Night</button><button data-base="sat">Satellite</button></span>
+      <span class="mp-seg mp-base"><button data-base="dark">Dark</button><button data-base="silver">Silver</button><button data-base="night">Night</button><button data-base="sat">Satellite</button><button data-base="windy" title="Windy.com weather map">Windy</button></span>
       <button class="mp-b" id="mpPos" title="Position source">${ic("M12 2v3M12 19v3M2 12h3M19 12h3M12 8a4 4 0 100 8 4 4 0 000-8z")}<span>Position</span></button>
       <button class="mp-b" id="mpFol" title="Follow aircraft">${ic("M12 3l7 18-7-4-7 4z")}<span>Follow</span></button>
       <button class="mp-b" id="mpFitB" title="Show whole route">${ic("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}<span>Route</span></button>
@@ -1840,6 +1865,10 @@ function mapBuild(){
       <div class="mp-leg" id="mpLeg"></div>
       <div class="mp-attr" id="mpAttr"></div>
       <div class="mp-empty" id="mpEmpty"></div>
+      <div class="mp-windy" id="mpWindy" hidden>
+        <div class="mpw-ctl"><select id="mpwOv">${WINDY_OV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><select id="mpwLv">${WINDY_LV.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><button id="mpwRe" title="Recentre on the route">⟳ Route</button></div>
+        <iframe id="mpwIf" title="Windy" loading="lazy" allow="fullscreen"></iframe>
+      </div>
     </div>
     <div class="mp-strip" id="mpStrip"></div>
   </div>`;
@@ -1854,6 +1883,9 @@ function mapBuild(){
   $("#mpMax").onclick=()=>{ const v=MAP.root.querySelector(".mp-view"); const on=!v.classList.contains("max"); v.classList.toggle("max",on); document.documentElement.classList.toggle("dv-lock",on); $("#mpMax").classList.toggle("on",on); mapFit(); };
   $("#mpZi").onclick=()=>mapZoomBy(1.6); $("#mpZo").onclick=()=>mapZoomBy(1/1.6);
   $("#mpPos").onclick=posModal;
+  $("#mpwOv").onchange=e=>{ cfg.wOv=e.target.value; mapSave(); windySync(); };
+  $("#mpwLv").onchange=e=>{ cfg.wLv=e.target.value; mapSave(); windySync(); };
+  $("#mpwRe").onclick=()=>{ cfg.wRe=true; windySync(); };
   mapBindGestures();
 }
 function mapSyncUi(){
@@ -1863,6 +1895,7 @@ function mapSyncUi(){
   MAP.root.querySelectorAll("[data-l]").forEach(b=>{ b.classList.toggle("on",!!cfg.layers[b.dataset.l]); b.style.display=((b.dataset.l==="radar"&&MAP.view!=="2d")||(MAP.view==="prof"&&(b.dataset.l==="traffic"||b.dataset.l==="atc")))?"none":""; });
   $("#mpFol").classList.toggle("on",MAP.follow); $("#mpFol").style.display=MAP.view==="prof"?"none":""; $("#mpFitB").style.display=MAP.view==="prof"?"none":"";
   MAP.root.querySelector(".mp-zoom").style.display=MAP.view==="prof"?"none":"";
+  windySync();
   const R=routeGeo(), em=$("#mpEmpty");
   em.style.display=R?"none":""; em.innerHTML=R?"":`<b>No route yet</b><span>Import your SimBrief OFP (OFP tab → Fetch). If you imported it before this update, fetch it once more so the map gets the waypoint positions.</span>`;
   if(R&&!MAP.c) mapFitRoute();
